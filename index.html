@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanur & Bara — Setiap Bara Punya Cerita</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --terracotta: #C1694F;
+      --terracotta-light: #D4896E;
+      --charcoal: #1C1A19;
+      --charcoal-mid: #2D2926;
+      --brown-deep: #3C2F25;
+      --brown-mid: #5C4033;
+      --cream: #F0E8D8;
+      --cream-soft: #FAF5ED;
+      --gold: #B8943F;
+      --gold-light: #D4AE5A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--charcoal);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .display-font {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ======= NOISE TEXTURE OVERLAY ======= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ======= NAVBAR ======= */
+    .navbar {
+      background: rgba(28, 26, 25, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(193, 105, 79, 0.2);
+      padding: 1rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--terracotta) !important;
+      letter-spacing: 0.05em;
+    }
+
+    .navbar-brand span { color: var(--cream); }
+
+    .nav-link {
+      color: var(--cream) !important;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.3s;
+      padding: 0.5rem 1rem !important;
+    }
+
+    .nav-link:hover { color: var(--terracotta) !important; }
+
+    .navbar-toggler { border-color: var(--terracotta); }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28193, 105, 79, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    /* ======= HERO ======= */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--charcoal) 0%, var(--brown-deep) 50%, var(--charcoal-mid) 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(193,105,79,0.15) 0%, transparent 70%);
+      top: -100px;
+      right: -200px;
+      border-radius: 50%;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(184,148,63,0.1) 0%, transparent 70%);
+      bottom: -150px;
+      left: -100px;
+      border-radius: 50%;
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-tagline::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--terracotta);
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300;
+      line-height: 0.95;
+      color: var(--cream);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title span { color: var(--terracotta); font-style: italic; }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--cream-soft);
+      opacity: 0.7;
+      margin-bottom: 2.5rem;
+      border-left: 2px solid var(--terracotta);
+      padding-left: 1rem;
+    }
+
+    .btn-cta {
+      background: var(--terracotta);
+      color: var(--cream-soft);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .btn-cta:hover::before { transform: translateX(0); }
+    .btn-cta:hover { color: var(--charcoal); }
+    .btn-cta span, .btn-cta i { position: relative; z-index: 1; }
+
+    .btn-outline-cta {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(240,232,216,0.3);
+      padding: 0.9rem 2.2rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-cta:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta);
+    }
+
+    /* SVG LOGO */
+    .logo-svg-hero {
+      width: 100%;
+      max-width: 420px;
+      filter: drop-shadow(0 20px 60px rgba(193,105,79,0.25));
+      animation: floatLogo 6s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* ======= SECTION SHARED ======= */
+    section { padding: 6rem 0; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--cream);
+    }
+
+    .section-title em { color: var(--terracotta); font-style: italic; }
+
+    .divider-line {
+      width: 60px;
+      height: 2px;
+      background: var(--terracotta);
+      margin: 1.5rem 0;
+    }
+
+    /* ======= BRAND STORY ======= */
+    #brand {
+      background: var(--charcoal-mid);
+      position: relative;
+    }
+
+    #brand::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 40%;
+      background: linear-gradient(135deg, transparent, rgba(193,105,79,0.05));
+    }
+
+    .brand-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(193,105,79,0.15);
+      padding: 2rem;
+      height: 100%;
+    }
+
+    .brand-card-icon {
+      font-size: 2rem;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+
+    .brand-card h5 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .brand-card p {
+      font-size: 0.9rem;
+      color: rgba(240,232,216,0.65);
+      line-height: 1.7;
+    }
+
+    /* ======= STORY OF PRODUCT ======= */
+    #story {
+      background: var(--charcoal);
+    }
+
+    .story-5w1h {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: rgba(193,105,79,0.15);
+      border: 1px solid rgba(193,105,79,0.15);
+    }
+
+    .story-item {
+      background: var(--charcoal);
+      padding: 2.5rem;
+      transition: background 0.3s;
+    }
+
+    .story-item:hover { background: var(--charcoal-mid); }
+
+    .story-item-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.3rem;
+    }
+
+    .story-item-key {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+      line-height: 1;
+    }
+
+    .story-item p {
+      font-size: 0.88rem;
+      color: rgba(240,232,216,0.65);
+      line-height: 1.7;
+    }
+
+    /* ======= LOGO SECTION ======= */
+    #logo-section {
+      background: linear-gradient(135deg, var(--brown-deep), var(--charcoal-mid));
+      text-align: center;
+      padding: 6rem 0;
+    }
+
+    .logo-display-box {
+      background: var(--charcoal);
+      border: 1px solid rgba(193,105,79,0.2);
+      padding: 3rem;
+      display: inline-block;
+      margin-bottom: 2rem;
+    }
+
+    .color-swatch {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .swatch {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .swatch-info h6 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    .swatch-info p {
+      font-size: 0.8rem;
+      color: rgba(240,232,216,0.55);
+    }
+
+    /* ======= VISI MISI ======= */
+    #visimisi {
+      background: var(--charcoal-mid);
+    }
+
+    .visi-box {
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown-mid));
+      border-left: 4px solid var(--terracotta);
+      padding: 3rem;
+      height: 100%;
+    }
+
+    .misi-item {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .misi-num {
+      width: 36px;
+      height: 36px;
+      background: var(--terracotta);
+      color: var(--cream-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .misi-text {
+      font-size: 0.9rem;
+      color: rgba(240,232,216,0.75);
+      line-height: 1.7;
+      padding-top: 0.4rem;
+    }
+
+    /* ======= PRODUK / STP & 7P ======= */
+    #produk {
+      background: var(--charcoal);
+    }
+
+    .menu-card {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(193,105,79,0.1);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(193,105,79,0.15);
+    }
+
+    .menu-emoji {
+      font-size: 3.5rem;
+      padding: 2rem;
+      text-align: center;
+      background: rgba(193,105,79,0.07);
+      border-bottom: 1px solid rgba(193,105,79,0.1);
+    }
+
+    .menu-body {
+      padding: 1.5rem;
+    }
+
+    .menu-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-desc {
+      font-size: 0.83rem;
+      color: rgba(240,232,216,0.6);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .menu-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .badge-new {
+      background: var(--terracotta);
+      color: var(--cream-soft);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+    }
+
+    /* 7P Cards */
+    .p7-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(193,105,79,0.12);
+      background: var(--charcoal-mid);
+      height: 100%;
+      transition: border-color 0.3s;
+    }
+
+    .p7-card:hover { border-color: var(--terracotta); }
+
+    .p7-icon {
+      font-size: 1.8rem;
+      color: var(--terracotta);
+      margin-bottom: 1rem;
+    }
+
+    .p7-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .p7-text {
+      font-size: 0.82rem;
+      color: rgba(240,232,216,0.6);
+      line-height: 1.6;
+    }
+
+    /* STP */
+    .stp-block {
+      background: rgba(193,105,79,0.07);
+      border: 1px solid rgba(193,105,79,0.15);
+      padding: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .stp-block h5 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--terracotta);
+      margin-bottom: 0.7rem;
+    }
+
+    .stp-block p, .stp-block li {
+      font-size: 0.88rem;
+      color: rgba(240,232,216,0.7);
+      line-height: 1.7;
+    }
+
+    /* ======= PROTOTYPE ======= */
+    #prototype {
+      background: var(--charcoal-mid);
+    }
+
+    .prototype-frame {
+      background: var(--charcoal);
+      border: 1px solid rgba(193,105,79,0.2);
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    .prototype-header {
+      background: var(--brown-deep);
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .prototype-content {
+      padding: 2rem;
+    }
+
+    .proto-section {
+      border: 1px dashed rgba(193,105,79,0.3);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .proto-section p {
+      font-size: 0.75rem;
+      color: rgba(240,232,216,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .proto-nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .proto-nav-item {
+      font-size: 0.7rem;
+      color: rgba(240,232,216,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ======= TAGLINE ======= */
+    #tagline {
+      background: linear-gradient(135deg, var(--brown-deep) 0%, var(--charcoal) 100%);
+      text-align: center;
+      padding: 8rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #tagline::before {
+      content: '"';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40rem;
+      color: rgba(193,105,79,0.04);
+      top: -10rem;
+      left: -5rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .tagline-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .tagline-main span { color: var(--terracotta); }
+
+    .tagline-sub {
+      font-size: 0.9rem;
+      color: rgba(240,232,216,0.5);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ======= PETA ======= */
+    #peta {
+      background: var(--charcoal);
+    }
+
+    .map-container {
+      width: 100%;
+      height: 400px;
+      border: 1px solid rgba(193,105,79,0.2);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      filter: grayscale(0.6) sepia(0.3);
+      border: none;
+    }
+
+    /* ======= FORM ======= */
+    #form-masukan {
+      background: var(--charcoal-mid);
+    }
+
+    .form-control, .form-select {
+      background: var(--charcoal) !important;
+      border: 1px solid rgba(193,105,79,0.2) !important;
+      color: var(--cream) !important;
+      border-radius: 0 !important;
+      padding: 0.9rem 1rem !important;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--terracotta) !important;
+      box-shadow: 0 0 0 3px rgba(193,105,79,0.15) !important;
+      background: var(--charcoal) !important;
+    }
+
+    .form-control::placeholder { color: rgba(240,232,216,0.3) !important; }
+    .form-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(240,232,216,0.5);
+      margin-bottom: 0.5rem;
+    }
+
+    #formSuccess {
+      background: rgba(193,105,79,0.1);
+      border: 1px solid var(--terracotta);
+      padding: 1.5rem;
+      text-align: center;
+      display: none;
+    }
+
+    /* ======= FOOTER ======= */
+    footer {
+      background: var(--charcoal-mid);
+      border-top: 1px solid rgba(193,105,79,0.15);
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--terracotta);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      color: rgba(240,232,216,0.4);
+      letter-spacing: 0.1em;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-link {
+      color: rgba(240,232,216,0.5);
+      text-decoration: none;
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .footer-link:hover { color: var(--terracotta); }
+
+    .footer-social a {
+      color: rgba(240,232,216,0.5);
+      font-size: 1.3rem;
+      margin-right: 1rem;
+      transition: color 0.3s;
+    }
+
+    .footer-social a:hover { color: var(--terracotta); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(193,105,79,0.1);
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      font-size: 0.78rem;
+      color: rgba(240,232,216,0.25);
+    }
+
+    /* ======= WA FLOAT BUTTON ======= */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 1000;
+      background: #25D366;
+      color: white;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: pulsewa 2.5s infinite;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.12);
+      color: white;
+      box-shadow: 0 6px 30px rgba(37,211,102,0.6);
+    }
+
+    @keyframes pulsewa {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+    }
+
+    /* ======= ANIMATIONS ======= */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger delays */
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ======= SCROLLBAR ======= */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--charcoal); }
+    ::-webkit-scrollbar-thumb { background: var(--terracotta); }
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 3rem; }
+      section { padding: 4rem 0; }
+      .story-5w1h { grid-template-columns: 1fr; }
+      .logo-svg-hero { max-width: 280px; margin-top: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#hero">TANUR <span>&</span> BARA</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#brand">Brand</a></li>
+          <li class="nav-item"><a class="nav-link" href="#story">Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#visimisi">Visi & Misi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#produk">Produk</a></li>
+          <li class="nav-item"><a class="nav-link" href="#peta">Lokasi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#form-masukan">Feedback</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="container">
+      <div class="row align-items-center min-vh-100">
+        <div class="col-lg-7 py-5 pt-lg-0">
+          <div class="hero-tagline fade-up">Pizza Artisan · Wood-Fired Oven</div>
+          <h1 class="hero-title fade-up delay-1">
+            Tanur<br><span>&amp; Bara</span>
+          </h1>
+          <p class="hero-quote fade-up delay-2">
+            "Setiap Bara Punya Cerita."
+          </p>
+          <p class="mb-4 fade-up delay-3" style="color:rgba(240,232,216,0.6); font-size:0.95rem; max-width:480px; line-height:1.8;">
+            Pizza wood-fired artisan yang lahir dari bara api asli. Bukan sekadar makanan — ini adalah pengalaman, cerita, dan kehangatan yang tersaji di setiap gigitan.
+          </p>
+          <div class="d-flex gap-3 flex-wrap fade-up delay-4">
+            <a href="https://wa.me/6281234567890?text=Halo+Tanur+%26+Bara%2C+saya+mau+pesan+pizza!" target="_blank" class="btn-cta">
+              <i class="bi bi-whatsapp"></i>
+              <span>Pesan Sekarang</span>
+            </a>
+            <a href="#story" class="btn-outline-cta">
+              <span>Cerita Kami</span>
+              <i class="bi bi-arrow-down"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center fade-up delay-3">
+          <!-- SVG Logo Hero -->
+          <svg class="logo-svg-hero" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="pizzaGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#C1694F" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="8" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Glow bg -->
+            <circle cx="200" cy="200" r="180" fill="url(#pizzaGlow)"/>
+            <!-- Pizza base -->
+            <circle cx="200" cy="200" r="155" fill="#D4896E" opacity="0.9"/>
+            <circle cx="200" cy="200" r="140" fill="#E8A882"/>
+            <!-- Cheese -->
+            <circle cx="200" cy="200" r="130" fill="#F0D080"/>
+            <!-- Sauce patches -->
+            <ellipse cx="200" cy="175" rx="40" ry="30" fill="#C1694F" opacity="0.7"/>
+            <ellipse cx="230" cy="220" rx="30" ry="25" fill="#C1694F" opacity="0.65"/>
+            <ellipse cx="165" cy="215" rx="25" ry="20" fill="#C1694F" opacity="0.6"/>
+            <!-- Toppings (pepperoni) -->
+            <circle cx="195" cy="172" r="14" fill="#8B2500"/>
+            <circle cx="225" cy="195" r="12" fill="#8B2500"/>
+            <circle cx="170" cy="205" r="11" fill="#8B2500"/>
+            <circle cx="210" cy="225" r="13" fill="#8B2500"/>
+            <circle cx="178" cy="180" r="10" fill="#8B2500"/>
+            <!-- Highlight dots on pepperoni -->
+            <circle cx="193" cy="170" r="3" fill="#C14020" opacity="0.6"/>
+            <circle cx="223" cy="193" r="2.5" fill="#C14020" opacity="0.6"/>
+            <!-- Crust -->
+            <circle cx="200" cy="200" r="155" fill="none" stroke="#D4896E" stroke-width="18" opacity="0.6"/>
+            <!-- Slice lines -->
+            <line x1="200" y1="45" x2="200" y2="355" stroke="#C9915A" stroke-width="1.5" opacity="0.4"/>
+            <line x1="45" y1="200" x2="355" y2="200" stroke="#C9915A" stroke-width="1.5" opacity="0.4"/>
+            <line x1="93" y1="93" x2="307" y2="307" stroke="#C9915A" stroke-width="1.5" opacity="0.4"/>
+            <line x1="307" y1="93" x2="93" y2="307" stroke="#C9915A" stroke-width="1.5" opacity="0.4"/>
+            <!-- Brand text circle -->
+            <circle cx="200" cy="200" r="172" fill="none" stroke="rgba(193,105,79,0.3)" stroke-width="1" stroke-dasharray="4 6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BRAND & FILOSOFI ===== -->
+  <section id="brand">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-6">
+          <p class="section-label fade-up">01 — Brand & Filosofi</p>
+          <h2 class="section-title fade-up delay-1">Siapa Kami<br>&amp; <em>Mengapa</em> Ada?</h2>
+          <div class="divider-line fade-up delay-2"></div>
+          <p class="fade-up delay-2" style="color:rgba(240,232,216,0.65); font-size:0.95rem; line-height:1.9; max-width:520px;">
+            Tanur & Bara lahir dari keyakinan bahwa pizza bukan sekadar hidangan cepat saji. Kami hadir sebagai <strong style="color:var(--cream)">café pizza artisan</strong> dengan konsep wood-fired oven yang menggabungkan kualitas kuliner autentik dengan ruang nongkrong modern yang estetik.
+          </p>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3 fade-up delay-1">
+          <div class="brand-card">
+            <div class="brand-card-icon"><i class="bi bi-fire"></i></div>
+            <h5>Quality Craftsmanship</h5>
+            <p>Proses detail dan tradisional menggunakan bara api kayu asli untuk menghasilkan rasa yang autentik dan tak tertandingi.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up delay-2">
+          <div class="brand-card">
+            <div class="brand-card-icon"><i class="bi bi-star"></i></div>
+            <h5>Consistency</h5>
+            <p>Kualitas rasa dan pelayanan yang selalu terjaga di setiap kunjungan. Karena kepercayaanmu adalah fondasi kami.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up delay-3">
+          <div class="brand-card">
+            <div class="brand-card-icon"><i class="bi bi-heart-fill"></i></div>
+            <h5>Warm Atmosphere</h5>
+            <p>Suasana hangat yang mengundang percakapan dan kebersamaan — tempat di mana setiap momen menjadi kenangan.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up delay-4">
+          <div class="brand-card">
+            <div class="brand-card-icon"><i class="bi bi-camera"></i></div>
+            <h5>Modern Hangout Space</h5>
+            <p>Ruang estetik dan instagramable dirancang khusus untuk generasi muda yang menghargai estetika dan kebersamaan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STORY OF PRODUCT (5W+1H) ===== -->
+  <section id="story">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-lg-7 mx-auto text-center">
+          <p class="section-label fade-up">02 — Story of Product</p>
+          <h2 class="section-title fade-up delay-1">Dari Mana <em>Bara</em> Kami<br>Bermula?</h2>
+          <div class="divider-line mx-auto fade-up delay-2"></div>
+          <p class="fade-up delay-3" style="color:rgba(240,232,216,0.55); font-size:0.9rem; line-height:1.8;">
+            Setiap produk lahir dari sebuah cerita. Inilah cerita di balik setiap pizza yang kami sajikan.
+          </p>
+        </div>
+      </div>
+      <div class="story-5w1h fade-up">
+        <div class="story-item">
+          <p class="story-item-label">Who</p>
+          <div class="story-item-key">Siapa?</div>
+          <p>Kami adalah tim muda yang bersemangat — pecinta kuliner yang percaya bahwa pizza terbaik lahir dari tangan yang peduli dan bara yang menyala dengan penuh dedikasi.</p>
+        </div>
+        <div class="story-item">
+          <p class="story-item-label">What</p>
+          <div class="story-item-key">Apa?</div>
+          <p>Pizza artisan wood-fired dengan topping premium pilihan. Setiap pizza dibuat dari adonan yang difermentasi selama 48 jam untuk menghasilkan tekstur dan rasa yang sempurna.</p>
+        </div>
+        <div class="story-item">
+          <p class="story-item-label">Where</p>
+          <div class="story-item-key">Di Mana?</div>
+          <p>Hadir di Yogyakarta — kota budaya yang kini menjadi rumah bagi komunitas kreatif dan generasi muda yang haus akan pengalaman kuliner berkualitas.</p>
+        </div>
+        <div class="story-item">
+          <p class="story-item-label">When</p>
+          <div class="story-item-key">Kapan?</div>
+          <p>Tanur & Bara lahir dari kegelisahan di tengah pandemi — momen ketika banyak orang merindukan tempat berkumpul yang hangat, nyaman, dan penuh cerita bersama orang tersayang.</p>
+        </div>
+        <div class="story-item">
+          <p class="story-item-label">Why</p>
+          <div class="story-item-key">Mengapa?</div>
+          <p>Karena kami percaya bahwa makanan terbaik adalah yang dibuat dengan cinta dan disantap bersama. Kami ingin menciptakan ruang di mana setiap gigitan membawa cerita dan kehangatan.</p>
+        </div>
+        <div class="story-item">
+          <p class="story-item-label">How</p>
+          <div class="story-item-key">Bagaimana?</div>
+          <p>Dengan tanur (oven) batu tradisional bersuhu 400°C dan bara kayu pilihan. Adonan diuleni manual, sauce dibuat dari tomat segar, dan setiap pizza dipanggang selama 90 detik untuk kesempurnaan optimal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOGO & FILOSOFINYA ===== -->
+  <section id="logo-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5 text-center fade-up">
+          <div class="logo-display-box">
+            <!-- Monogram TB Logo SVG -->
+            <svg viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" style="width:200px;">
+              <text x="22" y="110" font-family="Georgia, serif" font-size="90" font-weight="700" fill="#C1694F" opacity="0.15">TB</text>
+              <!-- T -->
+              <rect x="20" y="30" width="55" height="6" rx="1" fill="#C1694F"/>
+              <rect x="44" y="36" width="7" height="75" rx="1" fill="#C1694F"/>
+              <!-- B -->
+              <rect x="90" y="30" width="7" height="81" rx="1" fill="#C1694F"/>
+              <path d="M97 30 Q130 30 130 50 Q130 58 97 60" stroke="#C1694F" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M97 60 Q135 60 135 82 Q135 111 97 111" stroke="#C1694F" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <!-- Brand text -->
+              <text x="100" y="140" font-family="Georgia, serif" font-size="11" fill="#F0E8D8" text-anchor="middle" letter-spacing="4">TANUR &amp; BARA</text>
+            </svg>
+          </div>
+          <p style="font-size:0.75rem; color:rgba(240,232,216,0.35); letter-spacing:0.2em; text-transform:uppercase;">Logo Resmi Brand</p>
+        </div>
+        <div class="col-lg-7">
+          <p class="section-label fade-up">03 — Logo & Filosofinya</p>
+          <h2 class="section-title fade-up delay-1">Makna di Balik<br>Setiap <em>Garis</em></h2>
+          <div class="divider-line fade-up delay-2"></div>
+          <p class="mb-4 fade-up delay-2" style="color:rgba(240,232,216,0.65); font-size:0.9rem; line-height:1.8;">
+            Monogram <strong style="color:var(--cream)">TB</strong> dirancang modern dan minimalis — dua huruf yang berdiri kuat merepresentasikan identitas brand yang tak tergoyahkan.
+          </p>
+          <div class="fade-up delay-3">
+            <div class="color-swatch">
+              <div class="swatch" style="background:#C1694F;"></div>
+              <div class="swatch-info">
+                <h6>Burnt Terracotta</h6>
+                <p>Melambangkan bara api yang membara — kehangatan, semangat, dan energi yang menjadi inti setiap pizza kami.</p>
+              </div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch" style="background:#1C1A19; border:1px solid rgba(240,232,216,0.1);"></div>
+              <div class="swatch-info">
+                <h6>Charcoal / Hitam Matte</h6>
+                <p>Kesan modern, elegan, dan premium — mencerminkan standar kualitas tinggi yang selalu kami pertahankan.</p>
+              </div>
+            </div>
+            <div class="color-swatch">
+              <div class="swatch" style="background:#F0E8D8; border:1px solid rgba(0,0,0,0.1);"></div>
+              <div class="swatch-info">
+                <h6>Cream Soft</h6>
+                <p>Keseimbangan hangat dan ramah — menyambut setiap tamu dengan ketulusan dan kenyamanan yang tulus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISI MISI ===== -->
+  <section id="visimisi">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="section-label fade-up">04 — Visi & Misi</p>
+        <h2 class="section-title fade-up delay-1">Ke Mana Kami <em>Melangkah</em></h2>
+        <div class="divider-line mx-auto fade-up delay-2"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-5 fade-up delay-1">
+          <div class="visi-box">
+            <p class="section-label mb-2">Visi</p>
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--cream); margin-bottom:1rem;">Menjadi Rumah Pizza Artisan Terbaik untuk Generasi Muda</h3>
+            <p style="color:rgba(240,232,216,0.65); font-size:0.9rem; line-height:1.8;">
+              Menjadi tempat nongkrong pizza artisan yang menghadirkan kualitas rasa dan suasana hangat bagi generasi muda — di mana setiap kunjungan adalah petualangan rasa baru.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-7 fade-up delay-2">
+          <p class="section-label mb-3">Misi</p>
+          <div class="misi-item">
+            <div class="misi-num">1</div>
+            <div class="misi-text">Menyajikan pizza wood-fired berkualitas premium dengan bahan-bahan terbaik pilihan yang diolah dengan standar artisan.</div>
+          </div>
+          <div class="misi-item">
+            <div class="misi-num">2</div>
+            <div class="misi-text">Menjaga konsistensi rasa & pelayanan setiap saat — karena kepercayaan pelanggan dibangun dari pengalaman yang konsisten.</div>
+          </div>
+          <div class="misi-item">
+            <div class="misi-num">3</div>
+            <div class="misi-text">Menciptakan ruang nyaman dan instagramable yang menjadi destinasi favorit komunitas kreatif dan anak muda Yogyakarta.</div>
+          </div>
+          <div class="misi-item">
+            <div class="misi-num">4</div>
+            <div class="misi-text">Menjadi tempat berkumpul yang penuh cerita — di mana setiap sudut ruangan menyimpan kenangan indah bersama orang-orang tersayang.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUK (STP & 7P) ===== -->
+  <section id="produk">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="section-label fade-up">05 — Produk Kami</p>
+        <h2 class="section-title fade-up delay-1">Pilihan <em>Pizza</em> Terbaik</h2>
+        <div class="divider-line mx-auto fade-up delay-2"></div>
+      </div>
+
+      <!-- Menu Cards -->
+      <div class="row g-3 mb-5">
+        <div class="col-md-6 col-lg-3 fade-up delay-1">
+          <div class="menu-card">
+            <div class="menu-emoji">🔥</div>
+            <div class="menu-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="menu-name">Bara Classica</div>
+                <span class="badge-new">Best Seller</span>
+              </div>
+              <p class="menu-desc">Tomat San Marzano, mozzarella fior di latte, kemangi segar, dan drizzle minyak zaitun premium. Dibakar sempurna dalam 90 detik.</p>
+              <div class="menu-price">Rp 65.000</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up delay-2">
+          <div class="menu-card">
+            <div class="menu-emoji">🥩</div>
+            <div class="menu-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="menu-name">Tanur Supremo</div>
+                <span class="badge-new">Premium</span>
+              </div>
+              <p class="menu-desc">Beef pepperoni premium, paprika tri-color, bawang karamelisasi, keju camembert, dan saus BBQ smoky buatan sendiri.</p>
+              <div class="menu-price">Rp 85.000</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up delay-3">
+          <div class="menu-card">
+            <div class="menu-emoji">🌿</div>
+            <div class="menu-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="menu-name">Verdura Artisan</div>
+                <span class="badge-new">Vegan</span>
+              </div>
+              <p class="menu-desc">Zucchini panggang, jamur shiitake, bayam segar, ricotta homemade, walnut panggang, dan saus putih herbal yang creamy.</p>
+              <div class="menu-price">Rp 72.000</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3 fade-up delay-4">
+          <div class="menu-card">
+            <div class="menu-emoji">🧀</div>
+            <div class="menu-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div class="menu-name">Quattro Formaggi</div>
+                <span class="badge-new">New</span>
+              </div>
+              <p class="menu-desc">Paduan empat keju artisan — mozzarella, gorgonzola, parmesan aged, dan taleggio — dengan sentuhan madu trufle dan walnuts.</p>
+              <div class="menu-price">Rp 90.000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STP -->
+      <div class="row mb-5">
+        <div class="col-12">
+          <h4 class="mb-4 fade-up" style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--cream);">Segmentasi, Target & Positioning</h4>
+        </div>
+        <div class="col-md-4 fade-up delay-1">
+          <div class="stp-block">
+            <h5>🎯 Segmentasi</h5>
+            <ul style="padding-left:1rem;">
+              <li>Usia 18–30 tahun</li>
+              <li>Generasi Z & Millennial</li>
+              <li>Pendapatan menengah ke atas</li>
+              <li>Gaya hidup urban & digital-savvy</li>
+              <li>Penikmat kuliner berkualitas</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up delay-2">
+          <div class="stp-block">
+            <h5>👥 Target Market</h5>
+            <ul style="padding-left:1rem;">
+              <li>Mahasiswa aktif Yogyakarta</li>
+              <li>Anak muda pecinta kuliner</li>
+              <li>Komunitas kreatif & freelancer</li>
+              <li>Pasangan muda yang nongkrong</li>
+              <li>Konten kreator & influencer</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-4 fade-up delay-3">
+          <div class="stp-block">
+            <h5>📍 Positioning</h5>
+            <p>Pizza artisan wood-fired berkualitas tinggi dengan suasana cozy dan estetik — tempat untuk makan, berbicara, dan membuat cerita yang tak terlupakan bersama orang-orang tersayang.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7P -->
+      <h4 class="mb-4 fade-up" style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; color:var(--cream);">Marketing Mix — 7P</h4>
+      <div class="row g-3">
+        <div class="col-6 col-md-4 col-lg-3 fade-up delay-1">
+          <div class="p7-card">
+            <div class="p7-icon"><i class="bi bi-box-seam"></i></div>
+            <div class="p7-title">Product</div>
+            <p class="p7-text">Pizza artisan wood-fired premium dengan bahan segar berkualitas tinggi dan resep autentik yang dikembangkan dari tradisi Italia.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 fade-up delay-2">
+          <div class="p7-card">
+            <div class="p7-icon"><i class="bi bi-tag"></i></div>
+            <div class="p7-title">Price</div>
+            <p class="p7-text">Rp 65.000 – Rp 90.000 per pizza. Harga premium namun terjangkau untuk target mahasiswa dan anak muda yang menghargai kualitas.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 fade-up delay-3">
+          <div class="p7-card">
+            <div class="p7-icon"><i class="bi bi-geo-alt"></i></div>
+            <div class="p7-title">Place</div>
+            <p class="p7-text">Café premium di Yogyakarta, tersedia juga via GoFood & GrabFood. Lokasi strategis dekat kampus dan pusat keramaian.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 fade-up delay-4">
+          <div class="p7-card">
+            <div class="p7-icon"><i class="bi bi-megaphone"></i></div>
+            <div class="p7-title">Promotion</div>
+            <p class="p7-text">Instagram & TikTok marketing, kolaborasi dengan konten kreator, student discount, dan event komunitas kreatif.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 fade-up delay-1">
+          <div class="p7-card">
+            <div class="p7-icon"><i class="bi bi-people"></i></div>
+            <div class="p7-title">People</div>
+            <p class="p7-text">Tim muda yang terlatih, bersemangat, dan berpenampilan rapi. Setiap barista dan pizza chef adalah brand ambassador kami.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 fade-up delay-2">
+          <div class="p7-card">
+            <div class="p7-icon"><i class="bi bi-diagram-3"></i></div>
+            <div class="p7-title">Process</div>
+            <p class="p7-text">Proses pemesanan mudah via app atau langsung, pizza ready dalam 10-15 menit, dan packaging premium yang instagramable.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3 fade-up delay-3">
+          <div class="p7-card">
+            <div class="p7-icon"><i class="bi bi-building"></i></div>
+            <div class="p7-title">Physical Evidence</div>
+            <p class="p7-text">Desain interior warm industrial, tanur batu yang menjadi center piece, pencahayaan ambient, dan plating yang estetik & instagramable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROTOTYPE ===== -->
+  <section id="prototype">
+    <div class="container">
+      <div class="text-center mb-5">
+        <p class="section-label fade-up">06 — Prototype Produk</p>
+        <h2 class="section-title fade-up delay-1">Tampilan <em>Produk</em> Kami</h2>
+        <div class="divider-line mx-auto fade-up delay-2"></div>
+      </div>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6 fade-up delay-1">
+          <div class="prototype-frame">
+            <div class="prototype-header">
+              <div class="dot dot-r"></div>
+              <div class="dot dot-y"></div>
+              <div class="dot dot-g"></div>
+              <span style="font-size:0.7rem; color:rgba(240,232,216,0.3); margin-left:0.5rem;">tanur-bara.id</span>
+            </div>
+            <div class="prototype-content">
+              <div class="proto-section mb-2">
+                <div class="proto-nav">
+                  <span class="proto-nav-item">Home</span>
+                  <span class="proto-nav-item">Menu</span>
+                  <span class="proto-nav-item">Tentang</span>
+                  <span class="proto-nav-item">Lokasi</span>
+                </div>
+              </div>
+              <div class="proto-section" style="min-height:120px;">
+                <p>HERO — Tanur & Bara</p>
+                <p style="font-size:0.65rem; margin-top:0.5rem;">Tagline + CTA Button + Pizza Visual</p>
+              </div>
+              <div class="row g-1 mt-1">
+                <div class="col-4">
+                  <div class="proto-section" style="min-height:70px;">
+                    <p>Card Menu 1</p>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="proto-section" style="min-height:70px;">
+                    <p>Card Menu 2</p>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="proto-section" style="min-height:70px;">
+                    <p>Card Menu 3</p>
+                  </div>
+                </div>
+              </div>
+              <div class="proto-section mt-1" style="min-height:60px;">
+                <p>Footer — Kontak & Lokasi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 fade-up delay-2">
+          <div class="mb-4">
+            <p class="section-label">Desain Konsep</p>
+            <h3 style="font-family:'Cormorant Garamond',serif; font-size:2rem; color:var(--cream); margin-bottom:1rem;">Tampilan Website & Packaging</h3>
+          </div>
+          <div class="mb-3 p-3" style="border:1px solid rgba(193,105,79,0.15); background:rgba(193,105,79,0.04);">
+            <div class="d-flex align-items-center gap-3">
+              <div style="font-size:2rem;">🍕</div>
+              <div>
+                <h6 style="color:var(--cream); margin:0;">Packaging Box</h6>
+                <p style="font-size:0.82rem; color:rgba(240,232,216,0.55); margin:0;">Kotak pizza kraft premium berwarna charcoal dengan logo monogram TB tercetak emboss — tampilan elegan yang langsung instagramable.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3 p-3" style="border:1px solid rgba(193,105,79,0.15); background:rgba(193,105,79,0.04);">
+            <div class="d-flex align-items-center gap-3">
+              <div style="font-size:2rem;">🫙</div>
+              <div>
+                <h6 style="color:var(--cream); margin:0;">Sauce & Dip</h6>
+                <p style="font-size:0.82rem; color:rgba(240,232,216,0.55); margin:0;">Saus tambahan dikemas dalam jar kaca mini dengan label vintage eksklusif — menambah kesan artisan dan premium di setiap sajian.</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-3" style="border:1px solid rgba(193,105,79,0.15); background:rgba(193,105,79,0.04);">
+            <div class="d-flex align-items-center gap-3">
+              <div style="font-size:2rem;">📱</div>
+              <div>
+                <h6 style="color:var(--cream); margin:0;">Digital Presence</h6>
+                <p style="font-size:0.82rem; color:rgba(240,232,216,0.55); margin:0;">Konten Instagram & TikTok yang konsisten dengan estetika brand — foto-foto moody dan video behind-the-scenes proses wood-firing yang memukau.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAGLINE ===== -->
+  <section id="tagline">
+    <div class="container">
+      <div class="fade-up">
+        <p class="section-label text-center mb-4">07 — Tagline Produk</p>
+        <div class="tagline-main">
+          "Setiap Bara <span>Punya Cerita.</span>"
+        </div>
+        <div class="tagline-sub mb-4">Tanur & Bara — Pizza Artisan Wood-Fired</div>
+        <div class="d-flex justify-content-center gap-4 flex-wrap mt-4" style="padding-top:1rem; border-top:1px solid rgba(193,105,79,0.2);">
+          <div class="text-center">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:var(--terracotta); font-weight:700;">400°C</div>
+            <div style="font-size:0.75rem; color:rgba(240,232,216,0.4); text-transform:uppercase; letter-spacing:0.15em;">Suhu Tanur</div>
+          </div>
+          <div style="width:1px; background:rgba(193,105,79,0.2);"></div>
+          <div class="text-center">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:var(--terracotta); font-weight:700;">90s</div>
+            <div style="font-size:0.75rem; color:rgba(240,232,216,0.4); text-transform:uppercase; letter-spacing:0.15em;">Waktu Panggang</div>
+          </div>
+          <div style="width:1px; background:rgba(193,105,79,0.2);"></div>
+          <div class="text-center">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:var(--terracotta); font-weight:700;">48h</div>
+            <div style="font-size:0.75rem; color:rgba(240,232,216,0.4); text-transform:uppercase; letter-spacing:0.15em;">Fermentasi Adonan</div>
+          </div>
+          <div style="width:1px; background:rgba(193,105,79,0.2);"></div>
+          <div class="text-center">
+            <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; color:var(--terracotta); font-weight:700;">100%</div>
+            <div style="font-size:0.75rem; color:rgba(240,232,216,0.4); text-transform:uppercase; letter-spacing:0.15em;">Bahan Premium</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PETA LOKASI ===== -->
+  <section id="peta">
+    <div class="container">
+      <div class="row align-items-center mb-4">
+        <div class="col-lg-6">
+          <p class="section-label fade-up">Temukan Kami</p>
+          <h2 class="section-title fade-up delay-1">Lokasi <em>Tanur & Bara</em></h2>
+          <div class="divider-line fade-up delay-2"></div>
+          <p class="fade-up delay-2" style="color:rgba(240,232,216,0.6); font-size:0.9rem; line-height:1.8; margin-bottom:1.5rem;">
+            Kami berlokasi di jantung kota Surakarta, mudah dijangkau dari berbagai penjuru kota. Singgahlah, dan biarkan bara kami menyambutmu dengan hangat.
+          </p>
+          <div class="fade-up delay-3">
+            <div class="d-flex align-items-start gap-3 mb-3">
+              <i class="bi bi-geo-alt-fill" style="color:var(--terracotta); font-size:1.2rem; margin-top:0.1rem;"></i>
+              <div>
+                <p style="color:var(--cream); font-size:0.9rem; margin:0; font-weight:500;">Jl. Duwet Raya No. 1, Karangasem</p>
+                <p style="color:rgba(240,232,216,0.5); font-size:0.82rem; margin:0;">Kec. Laweyan, Kota Surakarta</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <i class="bi bi-clock-fill" style="color:var(--terracotta); font-size:1.1rem;"></i>
+              <div>
+                <p style="color:var(--cream); font-size:0.9rem; margin:0;">Senin – Jumat: 11.00 – 22.00</p>
+                <p style="color:rgba(240,232,216,0.5); font-size:0.82rem; margin:0;">Sabtu – Minggu: 10.00 – 23.00</p>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-telephone-fill" style="color:var(--terracotta); font-size:1.1rem;"></i>
+              <p style="color:var(--cream); font-size:0.9rem; margin:0;">+62 815-4208-5787</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-container fade-up">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.5!2d110.7981!3d-7.5595!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a16b67ac9a0c5%3A0x0!2sJl.+Duwet+Raya%2C+Karangasem%2C+Laweyan%2C+Surakarta!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORM FEEDBACK ===== -->
+  <section id="form-masukan">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="text-center mb-5">
+            <p class="section-label fade-up">Suara Kamu Berarti</p>
+            <h2 class="section-title fade-up delay-1">Kritik, Saran &amp; <em>Masukan</em></h2>
+            <div class="divider-line mx-auto fade-up delay-2"></div>
+            <p class="fade-up delay-3" style="color:rgba(240,232,216,0.55); font-size:0.9rem; line-height:1.8;">
+              Kami terus tumbuh berkat kepedulian kamu. Bagikan pengalamanmu bersama kami — setiap masukan adalah bahan bakar untuk terus menyala.
+            </p>
+          </div>
+
+          <div id="formSuccess">
+            <i class="bi bi-check-circle-fill" style="font-size:2rem; color:var(--terracotta);"></i>
+            <h5 style="color:var(--cream); margin-top:1rem;">Terima kasih atas masukannya!</h5>
+            <p style="color:rgba(240,232,216,0.6); font-size:0.88rem;">Suaramu sangat berarti bagi kami untuk terus berkembang dan menyajikan yang terbaik.</p>
+          </div>
+
+          <div id="feedbackForm" class="fade-up delay-1">
+            <div class="mb-4">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" class="form-control" id="inputNama" placeholder="Nama kamu..." />
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" id="inputEmail" placeholder="email@kamu.com" />
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Jenis Masukan</label>
+              <select class="form-select" id="inputJenis">
+                <option value="">— Pilih Jenis —</option>
+                <option value="kritik">Kritik</option>
+                <option value="saran">Saran</option>
+                <option value="masukan">Masukan Umum</option>
+                <option value="pujian">Pujian 🔥</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Pesan</label>
+              <textarea class="form-control" id="inputPesan" rows="5" placeholder="Ceritakan pengalamanmu atau sampaikan saranmu di sini..."></textarea>
+            </div>
+            <button class="btn-cta" onclick="submitForm()" style="width:100%; justify-content:center;">
+              <i class="bi bi-send-fill"></i>
+              <span>Kirim Masukan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="footer-brand">TANUR & BARA</div>
+          <div class="footer-tagline">"Setiap Bara Punya Cerita."</div>
+          <p style="color:rgba(240,232,216,0.45); font-size:0.85rem; line-height:1.8; max-width:280px;">
+            Café pizza artisan wood-fired yang menghadirkan kehangatan, rasa autentik, dan cerita yang berkesan.
+          </p>
+          <div class="footer-social mt-3">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-tiktok"></i></a>
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="https://wa.me/6281542085787" target="_blank"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 style="color:var(--cream); font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:1.5rem;">Navigasi</h6>
+          <a href="#brand" class="footer-link">Brand</a>
+          <a href="#story" class="footer-link">Story</a>
+          <a href="#visimisi" class="footer-link">Visi & Misi</a>
+          <a href="#produk" class="footer-link">Produk</a>
+          <a href="#peta" class="footer-link">Lokasi</a>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h6 style="color:var(--cream); font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:1.5rem;">Layanan</h6>
+          <a href="#" class="footer-link">Dine In</a>
+          <a href="#" class="footer-link">Take Away</a>
+          <a href="#" class="footer-link">Delivery</a>
+          <a href="#" class="footer-link">Pre-Order</a>
+          <a href="#" class="footer-link">Catering</a>
+        </div>
+        <div class="col-lg-4">
+          <h6 style="color:var(--cream); font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:1.5rem;">Hubungi Kami</h6>
+          <div class="d-flex gap-2 align-items-start mb-3">
+            <i class="bi bi-geo-alt" style="color:var(--terracotta);"></i>
+            <span style="color:rgba(240,232,216,0.5); font-size:0.85rem;">Jl. Duwet Raya No. 1, Karangasem, Kec. Laweyan, Kota Surakarta</span>
+          </div>
+          <div class="d-flex gap-2 mb-3">
+            <i class="bi bi-telephone" style="color:var(--terracotta);"></i>
+            <span style="color:rgba(240,232,216,0.5); font-size:0.85rem;">+62 815-4208-5787</span>
+          </div>
+          <a href="https://wa.me/6281542085787?text=Halo+Tanur+%26+Bara%2C+saya+mau+pesan+pizza!" target="_blank" class="btn-cta d-inline-flex mt-2">
+            <i class="bi bi-whatsapp"></i>
+            <span>Chat di WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2025 Tanur & Bara. All rights reserved.</span>
+        <span>Moreno Adirangga — 242026042</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== WA FLOAT BUTTON ===== -->
+  <a href="https://wa.me/6281542085787?text=Halo+Tanur+%26+Bara%2C+saya+mau+pesan+pizza!" target="_blank" class="wa-float" title="Pesan via WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ===== SCROLL ANIMATION =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // ===== NAVBAR SCROLL =====
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.style.padding = '0.5rem 0';
+        navbar.style.borderBottomColor = 'rgba(193,105,79,0.3)';
+      } else {
+        navbar.style.padding = '1rem 0';
+        navbar.style.borderBottomColor = 'rgba(193,105,79,0.2)';
+      }
+    });
+
+    // ===== FORM SUBMIT =====
+    function submitForm() {
+      const nama = document.getElementById('inputNama').value.trim();
+      const email = document.getElementById('inputEmail').value.trim();
+      const jenis = document.getElementById('inputJenis').value;
+      const pesan = document.getElementById('inputPesan').value.trim();
+
+      if (!nama || !email || !jenis || !pesan) {
+        alert('Mohon lengkapi semua field sebelum mengirim. 🙏');
+        return;
+      }
+
+      document.getElementById('feedbackForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+
+    // ===== SMOOTH NAV CLOSE ON MOBILE =====
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        if (navbarCollapse.classList.contains('show')) {
+          new bootstrap.Collapse(navbarCollapse).hide();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
